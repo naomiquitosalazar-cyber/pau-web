@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAU GARRIDO | Periodismo de terreno </title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons (con respaldo de carga) -->
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+
+    <!-- Google Fonts: Courier Prime & Space Mono + Newsreader -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pg: {
+                            clay: '#E0934C',       /* Terrario principal: Naranja Arcilla */
+                            terracotta: '#B56A2B', /* Terrario secundario: Marrón Terracota */
+                            mint: '#CBEAD3',       /* Símbolos y acentos: Verde ligero menta */
+                            sage: '#8CB697',       /* Símbolos y estados activos: Verde ligero salvia */
+                            paper: '#FFFFFF',      /* Papel limpio editorial */
+                            sand: '#FAF5EF',       /* Papel cálido de lectura */
+                            ink: '#141414',        /* Tinta editorial negra */
+                        }
+                    },
+                    fontFamily: {
+                        mono: ['"Courier Prime"', '"Space Mono"', 'monospace'],
+                        editorial: ['"Newsreader"', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #141414;
+            font-family: 'Courier Prime', 'Space Mono', monospace;
+            overflow-x: hidden;
+        }
+
+        .editorial-border {
+            border: 1.5px solid #141414;
+        }
+        .editorial-border-b {
+            border-bottom: 1.5px solid #141414;
+        }
+        .editorial-border-t {
+            border-top: 1.5px solid #141414;
+        }
+        .editorial-shadow {
+            box-shadow: 5px 5px 0px #141414;
+        }
+        .editorial-shadow-sm {
+            box-shadow: 3px 3px 0px #141414;
+        }
+        .editorial-card {
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .editorial-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px #141414;
+        }
+
+        /* Micro-animación sutil del gorrión mensajero */
+        @keyframes sparrowBob {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-2.5px) rotate(-2deg); }
+        }
+        .sparrow-emblem:hover .sparrow-bird {
+            animation: sparrowBob 0.7s ease-in-out infinite;
+        }
+
+        ::-webkit-scrollbar {
+            width: 9px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF5EF;
+            border-left: 1px solid #141414;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B56A2B;
+            border: 1px solid #141414;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8CB697;
+        }
+
+        @media print {
+            nav, footer, .no-print {
+                display: none !important;
+            }
+            body {
+                background: #FFFFFF !important;
+            }
+            #cv {
+                border: none !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pg-mint selection:text-pg-ink">
+
+    <!-- =========================================================
+         BARRA DE NAVEGACIÓN SUPERIOR + SELECTOR TRILINGÜE
+    ========================================================== -->
+    <nav class="sticky top-0 z-40 bg-pg-clay editorial-border-b">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Identidad + Gorrión mensajero -->
+                <a href="#inicio" class="sparrow-emblem flex items-center gap-2.5 group">
+                    <span class="w-9 h-9 bg-pg-mint editorial-border flex items-center justify-center shrink-0" title="Pardal missatger · Gorrión mensajero">
+                        <svg class="sparrow-bird w-6 h-6 text-pg-ink" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 21 C9 15, 14 11, 20 11 C23 11, 25 12.5, 26.5 14.5 L31 15 L27 17.5 C26.5 22.5, 22 26, 15.5 26 C12 26, 9.5 24, 9 21 Z" fill="#8CB697"/>
+                            <path d="M14 17.5 C16.5 16.5, 20 17.5, 21.5 20 C18.5 21.5, 15.5 21, 14 17.5 Z" fill="#CBEAD3"/>
+                            <path d="M9 20.5 L4 17.5 L6.5 22.5 Z" fill="#8CB697"/>
+                            <circle cx="23.5" cy="14" r="1" fill="#141414" stroke="none"/>
+                            <path d="M16 26 L15 30 M19.5 25.5 L20.5 30"/>
+                            <rect x="27.5" y="16.5" width="4.5" height="3.2" transform="rotate(-12 27.5 16.5)" fill="#FFFFFF" stroke="#141414" stroke-width="1.2"/>
+                        </svg>
+                    </span>
+                    <div class="leading-tight">
+                        <span class="block font-bold tracking-[0.14em] text-sm sm:text-base uppercase text-pg-ink">PAU GARRIDO</span>
+                        <span data-i18n="brand.tagline" class="block text-[10px] tracking-[0.06em] text-pg-ink/90">periodismo de terreno </span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de navegación (5 secciones) + Selector de Idioma -->
+                <div class="hidden lg:flex items-center gap-5 text-xs uppercase tracking-wider font-bold">
+                    <a href="#proyectos" data-i18n="nav.projects" class="hover:underline underline-offset-4 decoration-2">Proyectos</a>
+                    <a href="#trabajos" data-i18n="nav.works" class="hover:underline underline-offset-4 decoration-2">Trabajos</a>
+                    <a href="#sobre-mi" data-i18n="nav.about" class="hover:underline underline-offset-4 decoration-2">Sobre mí</a>
+                    <a href="#cv" data-i18n="nav.cv" class="hover:underline underline-offset-4 decoration-2">CV</a>
+                    <a href="#contacto" data-i18n="nav.contact" class="px-3 py-1.5 bg-pg-mint editorial-border editorial-shadow-sm hover:bg-pg-sage transition-colors">
+                        Contacto
+                    </a>
+
+                    <!-- Conmutador de Idiomas: CAT / ESP / ENG -->
+                    <div class="inline-flex items-center bg-pg-paper editorial-border p-0.5 ml-1" role="group" aria-label="Selector de idioma">
+                        <button type="button" data-lang-btn="ca" class="lang-btn px-2 py-1 text-[11px] font-bold uppercase transition-colors cursor-pointer">CAT</button>
+                        <button type="button" data-lang-btn="es" class="lang-btn px-2 py-1 text-[11px] font-bold uppercase border-x border-pg-ink transition-colors cursor-pointer">ESP</button>
+                        <button type="button" data-lang-btn="en" class="lang-btn px-2 py-1 text-[11px] font-bold uppercase transition-colors cursor-pointer">ENG</button>
+                    </div>
+                </div>
+
+                <!-- Controles móvil: Idiomas compactos + Botón menú -->
+                <div class="flex lg:hidden items-center gap-2">
+                    <div class="inline-flex items-center bg-pg-paper editorial-border p-0.5" role="group" aria-label="Selector de idioma móvil">
+                        <button type="button" data-lang-btn="ca" class="lang-btn px-1.5 py-1 text-[10px] font-bold uppercase cursor-pointer">CAT</button>
+                        <button type="button" data-lang-btn="es" class="lang-btn px-1.5 py-1 text-[10px] font-bold uppercase border-x border-pg-ink cursor-pointer">ESP</button>
+                        <button type="button" data-lang-btn="en" class="lang-btn px-1.5 py-1 text-[10px] font-bold uppercase cursor-pointer">ENG</button>
+                    </div>
+
+                    <button id="mobile-menu-btn" type="button" class="p-2 bg-pg-mint editorial-border" aria-label="Abrir menú">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-pg-paper editorial-border-t px-4 py-4 space-y-2.5 text-sm font-bold uppercase">
+            <a href="#proyectos" data-i18n="nav.projects" class="block py-1.5 border-b border-pg-ink/20">Proyectos</a>
+            <a href="#trabajos" data-i18n="nav.works" class="block py-1.5 border-b border-pg-ink/20">Trabajos</a>
+            <a href="#sobre-mi" data-i18n="nav.about" class="block py-1.5 border-b border-pg-ink/20">Sobre mí</a>
+            <a href="#cv" data-i18n="nav.cv" class="block py-1.5 border-b border-pg-ink/20">CV</a>
+            <a href="#contacto" data-i18n="nav.contact" class="block py-2 text-center bg-pg-mint editorial-border">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         1. PÁGINA INICIAL (BRIEFING DE MARCA PERSONAL)
+    ========================================================== -->
+    <header id="inicio" class="bg-pg-clay editorial-border-b py-12 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Cintillo superior con símbolo verde ligero -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-8 editorial-border-b text-xs uppercase tracking-widest font-bold">
+                <!--span class="inline-flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 bg-pg-mint editorial-border inline-block"></span>
+                    <span data-i18n="hero.kicker">BRIEFING DE MARCA PERSONAL &middot; CUADERNO DE CAMPO</span>
+                </!--span>
+                <span id="current-date" class="bg-pg-mint px-2.5 py-0.5 editorial-border"></span> -->
+            </div>
+
+            <!-- Bloque Principal: Posicionamiento + Emblema del Gorrión -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-10">
+                <div class="lg:col-span-8 bg-pg-paper editorial-border editorial-shadow p-6 sm:p-10 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-pg-mint editorial-border text-xs font-bold uppercase tracking-wider mb-5">
+                            <i data-lucide="feather" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="hero.badge">Crónica territorial &middot; Investigación &middot; Fotoperiodismo</span>
+                        </div>
+
+                        <h1 data-i18n="hero.headline" class="font-editorial text-3xl sm:text-5xl font-bold leading-[1.1] tracking-tight text-pg-ink mb-5">
+                            Contar el territorio desde dentro para que lo que ocurre en los márgenes importe en el centro.
+                        </h1>
+
+                        <p data-i18n="hero.lead" class="text-sm sm:text-base leading-relaxed text-pg-ink/90 mb-6">
+                            Soy <strong>Pau Garrido</strong>. Ejerzo un periodismo de terreno, sin prisa pero <em>sense pausa</em>: camino los barrios, las comarcas y los conflictos cotidianos para documentar historias reales con rigor verificable y mirada humana.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 pt-4 editorial-border-t">
+                        <a href="#proyectos" class="inline-flex items-center gap-2 px-5 py-3 bg-pg-terracotta text-pg-paper font-bold text-xs uppercase tracking-wider editorial-border editorial-shadow-sm hover:bg-pg-ink transition-colors">
+                            <span data-i18n="hero.cta_projects">Ver proyectos</span>
+                            <i data-lucide="folder-open" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#trabajos" class="inline-flex items-center gap-2 px-5 py-3 bg-pg-mint text-pg-ink font-bold text-xs uppercase tracking-wider editorial-border editorial-shadow-sm hover:bg-pg-sage transition-colors">
+                            <span data-i18n="hero.cta_works">Explorar trabajos</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Identidad: El Gorrión Mensajero -->
+                <div class="lg:col-span-4 bg-pg-terracotta text-pg-paper editorial-border editorial-shadow p-6 sm:p-8 flex flex-col justify-between">
+                    <div class="sparrow-emblem bg-pg-paper text-pg-ink editorial-border p-5 text-center">
+                        <div class="w-20 h-20 mx-auto mb-3 bg-pg-mint editorial-border flex items-center justify-center">
+                            <svg class="sparrow-bird w-14 h-14 text-pg-ink" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Gorrión mensajero">
+                                <path d="M16 38 C16 26, 25 19, 36 19 C42 19, 46 22, 48.5 25.5 L57 26.5 L49.5 31 C48.5 40.5, 40 46.5, 28 46.5 C21.5 46.5, 17 43, 16 38 Z" fill="#8CB697"/>
+                                <path d="M25 31 C30 29, 36 31, 38.5 35.5 C33.5 38, 28 37, 25 31 Z" fill="#CBEAD3"/>
+                                <path d="M16 37 L7 31.5 L11.5 40.5 Z" fill="#8CB697"/>
+                                <circle cx="43" cy="24.5" r="1.8" fill="#141414" stroke="none"/>
+                                <path d="M29 46.5 L27 54 M24 54 L30 54"/>
+                                <path d="M35.5 45.5 L37.5 54 M34.5 54 L40.5 54"/>
+                                <g transform="rotate(-10 51 29.5)">
+                                    <rect x="49.5" y="29" width="9" height="6" fill="#FFFFFF" stroke="#141414" stroke-width="1.6"/>
+                                    <path d="M49.5 29 L54 32.5 L58.5 29" stroke="#141414" stroke-width="1.4"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <p class="font-bold tracking-[0.18em] text-base uppercase">PAU GARRIDO</p>
+                        <p data-i18n="brand.tagline" class="text-xs tracking-[0.06em] mt-0.5">periodismo de terreno &middot; sense pausa</p>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-pg-paper/30 text-xs leading-relaxed">
+                        <p class="font-bold uppercase tracking-wider text-pg-mint mb-1.5 flex items-center gap-1.5">
+                            <span class="w-2 h-2 bg-pg-mint inline-block"></span>
+                            <span data-i18n="hero.sparrow_title">EL SÍMBOLO DEL GORRIÓN MENSAJERO</span>
+                        </p>
+                        <p data-i18n="hero.sparrow_desc" class="text-pg-paper/95">
+                            Un ave cercana, de calle y campo, que transporta despachos esenciales sin ruido innecesario: el vínculo directo entre quien vive la noticia y quien la lee.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DOS PILARES DEL BRIEFING: CÓMO LO HAGO & DE QUÉ MANERA QUIERO INFLUENCIAR -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Pilar 1: Cómo lo hago -->
+                <article class="bg-pg-paper editorial-border editorial-shadow p-6 sm:p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 bg-pg-mint editorial-border text-xs font-bold uppercase tracking-wider">
+                            <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="hero.how_kicker">01 &middot; METODOLOGÍA</span>
+                        </span>
+                        <span class="text-xs font-bold uppercase text-pg-terracotta" data-i18n="hero.how_tag">En el terreno</span>
+                    </div>
+                    <h2 data-i18n="hero.how_title" class="font-editorial text-2xl sm:text-3xl font-bold mb-3">
+                        ¿Cómo lo hago?
+                    </h2>
+                    <p data-i18n="hero.how_intro" class="text-sm leading-relaxed text-pg-ink/90 mb-5">
+                        Sustituyo la inmediatez del despacho por la presencia sostenida. Cada pieza parte de tres fases de trabajo artesanal:
+                    </p>
+                    <ul class="space-y-3 text-xs sm:text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 bg-pg-sage editorial-border flex items-center justify-center shrink-0 mt-0.5 font-bold text-[11px]">1</span>
+                            <span data-i18n="hero.how_step1"><strong>Escucha activa a pie de calle:</strong> tiempo compartido con fuentes directas antes de encender la grabadora o la cámara.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 bg-pg-sage editorial-border flex items-center justify-center shrink-0 mt-0.5 font-bold text-[11px]">2</span>
+                            <span data-i18n="hero.how_step2"><strong>Contraste documental y datos:</strong> verificación cruzada con archivos públicos, informes técnicos y voces plurales.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 bg-pg-sage editorial-border flex items-center justify-center shrink-0 mt-0.5 font-bold text-[11px]">3</span>
+                            <span data-i18n="hero.how_step3"><strong>Narrativa dual texto + imagen:</strong> crónica escrita limpia acompañada de fotografía documental con luz natural.</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- Pilar 2: De qué manera quiero influenciar -->
+                <article class="bg-pg-paper editorial-border editorial-shadow p-6 sm:p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 bg-pg-mint editorial-border text-xs font-bold uppercase tracking-wider">
+                            <i data-lucide="megaphone" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="hero.impact_kicker">02 &middot; PROPÓSITO E IMPACTO</span>
+                        </span>
+                        <span class="text-xs font-bold uppercase text-pg-terracotta" data-i18n="hero.impact_tag">Incidencia social</span>
+                    </div>
+                    <h2 data-i18n="hero.impact_title" class="font-editorial text-2xl sm:text-3xl font-bold mb-3">
+                        ¿De qué manera quiero influenciar?
+                    </h2>
+                    <p data-i18n="hero.impact_intro" class="text-sm leading-relaxed text-pg-ink/90 mb-5">
+                        Busco que cada historia deje huella más allá del titular del día, generando conversación pública útil y memoria colectiva:
+                    </p>
+                    <ul class="space-y-3 text-xs sm:text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 bg-pg-mint editorial-border flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                            </span>
+                            <span data-i18n="hero.impact_step1"><strong>Descentralizar la agenda mediática:</strong> dar visibilidad a territorios rurales, barrios obreros y realidades invisibilizadas.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 bg-pg-mint editorial-border flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                            </span>
+                            <span data-i18n="hero.impact_step2"><strong>Fomentar la empatía crítica:</strong> humanizar las cifras económicas y climáticas sin caer en el sensacionalismo.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 bg-pg-mint editorial-border flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                            </span>
+                            <span data-i18n="hero.impact_step3"><strong>Impulsar rendición de cuentas:</strong> aportar pruebas periodísticas rigurosas que interpelen a instituciones y ciudadanía.</span>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         2. PROYECTOS (INVESTIGACIONES Y SERIES DE LARGO RECORRIDO)
+    ========================================================== -->
+    <section id="proyectos" class="py-16 bg-pg-sand editorial-border-b">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="inline-flex items-center gap-2 px-3 py-1 bg-pg-mint editorial-border text-xs font-bold uppercase tracking-widest mb-3">
+                        <span class="w-2 h-2 bg-pg-sage editorial-border inline-block"></span>
+                        <span data-i18n="projects.kicker">01 &middot; SERIES Y DOSSIERES</span>
+                    </span>
+                    <h2 data-i18n="projects.title" class="font-editorial text-3xl sm:text-4xl font-bold">Proyectos de largo recorrido</h2>
+                    <p data-i18n="projects.subtitle" class="text-sm text-pg-ink/80 mt-2 max-w-2xl">
+                        Investigaciones transmedia, coberturas territoriales y formatos documentales desarrollados durante meses sobre el terreno.
+                    </p>
+                </div>
+
+                <!-- Filtro de Proyectos -->
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos">
+                    <button type="button" data-project-filter="all" data-i18n="projects.filter_all" class="proj-filter-btn px-3.5 py-2 text-xs font-bold uppercase editorial-border bg-pg-sage text-pg-ink transition-colors cursor-pointer">
+                        Todos (3)
+                    </button>
+                    <button type="button" data-project-filter="en-curso" data-i18n="projects.filter_ongoing" class="proj-filter-btn px-3.5 py-2 text-xs font-bold uppercase editorial-border bg-pg-paper hover:bg-pg-mint transition-colors cursor-pointer">
+                        En curso
+                    </button>
+                    <button type="button" data-project-filter="publicado" data-i18n="projects.filter_published" class="proj-filter-btn px-3.5 py-2 text-xs font-bold uppercase editorial-border bg-pg-paper hover:bg-pg-mint transition-colors cursor-pointer">
+                        Publicados
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de Proyectos -->
+            <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-7"></div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         3. TRABAJOS (HEMEROTECA PUBLICADA Y FOTOPERIODISMO)
+    ========================================================== -->
+    <section id="trabajos" class="py-16 bg-pg-terracotta editorial-border-b">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div class="text-pg-paper">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 bg-pg-mint text-pg-ink editorial-border text-xs font-bold uppercase tracking-widest mb-3">
+                        <i data-lucide="newspaper" class="w-3.5 h-3.5"></i>
+                        <span data-i18n="works.kicker">02 &middot; EXPERIENCIA </span>
+                    </span>
+                    <h2 data-i18n="works.title" class="font-editorial text-3xl sm:text-4xl font-bold">Trabajos publicados</h2>
+                    <p data-i18n="works.subtitle" class="text-sm text-pg-paper/90 mt-2 max-w-2xl">
+                        Crónicas, entrevistas y reportajes gráficos publicados en prensa escrita, medios digitales independientes y agencias.
+                    </p>
+                </div>
+
+                <!-- Filtros por formato -->
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar trabajos">
+                    <button type="button" data-work-filter="all" data-i18n="works.filter_all" class="work-filter-btn px-3.5 py-2 text-xs font-bold uppercase editorial-border bg-pg-mint text-pg-ink transition-colors cursor-pointer">
+                        Todos
+                    </button>
+                    <button type="button" data-work-filter="cronica" data-i18n="works.filter_chronicle" class="work-filter-btn px-3.5 py-2 text-xs font-bold uppercase editorial-border bg-pg-paper text-pg-ink hover:bg-pg-mint transition-colors cursor-pointer">
+                        Crónica
+                    </button>
+                    <button type="button" data-work-filter="investigacion" data-i18n="works.filter_investigation" class="work-filter-btn px-3.5 py-2 text-xs font-bold uppercase editorial-border bg-pg-paper text-pg-ink hover:bg-pg-mint transition-colors cursor-pointer">
+                        Investigación
+                    </button>
+                    <button type="button" data-work-filter="fotoperiodismo" data-i18n="works.filter_photo" class="work-filter-btn px-3.5 py-2 text-xs font-bold uppercase editorial-border bg-pg-paper text-pg-ink hover:bg-pg-mint transition-colors cursor-pointer">
+                        Fotoperiodismo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de Trabajos -->
+            <div id="works-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         4. SOBRE MÍ (IDENTIDAD, MANIFIESTO Y VALORES)
+    ========================================================== -->
+    <section id="sobre-mi" class="py-16 bg-pg-paper editorial-border-b">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Columna Retrato & Ficha -->
+                <div class="lg:col-span-5">
+                    <div class="bg-pg-clay p-4 editorial-border editorial-shadow">
+                        <img
+                            src=""
+                            onerror="this.src='https://placehold.co/800x920/B56A2B/FFFFFF?text=PAU+GARRIDO'"
+                            alt="Retrato de Pau Garrido, periodista de terreno"
+                            class="w-full h-96 object-cover editorial-border grayscale contrast-125"
+                        >
+                        <div class="mt-4 bg-pg-paper editorial-border p-4 flex items-center justify-between">
+                            <div>
+                                <p class="font-bold text-sm uppercase tracking-wider">PAU GARRIDO</p>
+                                <p data-i18n="about.location" class="text-xs text-pg-ink/80">Barcelona &middot; Territorio Mediterráneo</p>
+                            </div>
+                            <span class="px-2.5 py-1 bg-pg-mint editorial-border text-[11px] font-bold uppercase">
+                                Freelance / Staff
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Narrativa Personal -->
+                <div class="lg:col-span-7">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 bg-pg-mint editorial-border text-xs font-bold uppercase tracking-widest mb-4">
+                        <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+                        <span data-i18n="about.kicker">03 &middot; SOBRE MÍ</span>
+                    </span>
+
+                    <h2 data-i18n="about.title" class="font-editorial text-3xl sm:text-4xl font-bold leading-tight mb-5">
+                        El oficio de mirar despacio cuando todo exige prisa.
+                    </h2>
+
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed text-pg-ink/90 mb-7">
+                        <p data-i18n="about.p1">
+                            Entendí el periodismo lejos de las ruedas de prensa: en las plazas de pueblo, en los turnos de noche de las fábricas y en las mesas de cocina donde la gente comparte lo que nunca sale en los comunicados oficiales.
+                        </p>
+                        <p data-i18n="about.p2">
+                            El lema <strong>«sense pausa»</strong> resume mi compromiso con la continuidad: no basta con llegar cuando estalla el titular; hay que volver meses después para comprobar qué cambió y qué sigue pendiente.
+                        </p>
+                    </div>
+
+                    <!-- Valores de Marca Personal en verde ligero -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 bg-pg-sand editorial-border">
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="w-3 h-3 bg-pg-sage editorial-border inline-block"></span>
+                                <h3 data-i18n="about.v1_title" class="font-bold text-xs uppercase tracking-wider">Rigor verificable</h3>
+                            </div>
+                            <p data-i18n="about.v1_desc" class="text-xs text-pg-ink/85">Cada dato se contrasta con al menos dos fuentes independientes y documentación primaria.</p>
+                        </div>
+
+                        <div class="p-4 bg-pg-sand editorial-border">
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="w-3 h-3 bg-pg-mint editorial-border inline-block"></span>
+                                <h3 data-i18n="about.v2_title" class="font-bold text-xs uppercase tracking-wider">Proximidad respetuosa</h3>
+                            </div>
+                            <p data-i18n="about.v2_desc" class="text-xs text-pg-ink/85">Trato honesto con las personas entrevistadas, protegiendo siempre a las fuentes vulnerables.</p>
+                        </div>
+
+                        <div class="p-4 bg-pg-sand editorial-border">
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="w-3 h-3 bg-pg-mint editorial-border inline-block"></span>
+                                <h3 data-i18n="about.v3_title" class="font-bold text-xs uppercase tracking-wider">Independencia editorial</h3>
+                            </div>
+                            <p data-i18n="about.v3_desc" class="text-xs text-pg-ink/85">Sin ataduras partidistas ni corporativas; el único compromiso es con la utilidad pública.</p>
+                        </div>
+
+                        <div class="p-4 bg-pg-sand editorial-border">
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="w-3 h-3 bg-pg-sage editorial-border inline-block"></span>
+                                <h3 data-i18n="about.v4_title" class="font-bold text-xs uppercase tracking-wider">Mirada dual</h3>
+                            </div>
+                            <p data-i18n="about.v4_desc" class="text-xs text-pg-ink/85">Integración orgánica de palabra y fotografía para construir relatos completos e inmersivos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         5. CV (TRAYECTORIA, FORMACIÓN Y COMPETENCIAS)
+    ========================================================== -->
+    <section id="cv" class="py-16 bg-pg-sand editorial-border-b">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="inline-flex items-center gap-2 px-3 py-1 bg-pg-mint editorial-border text-xs font-bold uppercase tracking-widest mb-3">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                        <span data-i18n="cv.kicker">04 &middot; CURRÍCULUM VITAE</span>
+                    </span>
+                    <h2 data-i18n="cv.title" class="font-editorial text-3xl sm:text-4xl font-bold">Trayectoria y Formación</h2>
+                </div>
+
+                <button type="button" onclick="window.print()" class="no-print inline-flex items-center gap-2 px-4 py-2.5 bg-pg-mint editorial-border editorial-shadow-sm text-xs font-bold uppercase hover:bg-pg-sage transition-colors cursor-pointer self-start sm:self-auto">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span data-i18n="cv.print_btn">Imprimir / Guardar CV en PDF</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Columna Izquierda: Experiencia Periodística -->
+                <div class="lg:col-span-7 bg-pg-paper editorial-border editorial-shadow p-6 sm:p-8">
+                    <h3 data-i18n="cv.exp_heading" class="font-bold text-sm uppercase tracking-wider pb-3 mb-6 editorial-border-b flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 bg-pg-terracotta editorial-border inline-block"></span>
+                        Experiencia en Redacción y Terreno
+                    </h3>
+
+                    <div class="space-y-6">
+                        <div class="pl-4 border-l-2 border-pg-terracotta">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <h4 data-i18n="cv.exp1_role" class="font-bold text-base">Periodista Freelance &amp; Corresponsal Territorial</h4>
+                                <span class="px-2 py-0.5 bg-pg-mint editorial-border text-[11px] font-bold">2022 &mdash; ACTUALIDAD</span>
+                            </div>
+                            <p class="text-xs font-bold text-pg-terracotta uppercase mb-2">Medios independientes, revistas culturales y agencias</p>
+                            <p data-i18n="cv.exp1_desc" class="text-xs sm:text-sm text-pg-ink/85 leading-relaxed">
+                                Producción de crónicas sociales, investigaciones ambientales y reportajes fotográficos en Cataluña, Comunidad Valenciana y áreas rurales del interior peninsular.
+                            </p>
+                        </div>
+
+                        <div class="pl-4 border-l-2 border-pg-clay">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <h4 data-i18n="cv.exp2_role" class="font-bold text-base">Redactor de Sociedad y Crónica Local</h4>
+                                <span class="px-2 py-0.5 bg-pg-sand editorial-border text-[11px] font-bold">2020 &mdash; 2022</span>
+                            </div>
+                            <p class="text-xs font-bold text-pg-terracotta uppercase mb-2">Diari Comarcal &amp; Redacción Digital</p>
+                            <p data-i18n="cv.exp2_desc" class="text-xs sm:text-sm text-pg-ink/85 leading-relaxed">
+                                Cobertura diaria de movimientos vecinales, vivienda, servicios públicos y tejido asociativo. Edición de boletines semanales y coordinación de piezas multimedia.
+                            </p>
+                        </div>
+
+                        <div class="pl-4 border-l-2 border-pg-sage">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <h4 data-i18n="cv.exp3_role" class="font-bold text-base">Colaborador de Documentación y Fotoperiodismo</h4>
+                                <span class="px-2 py-0.5 bg-pg-sand editorial-border text-[11px] font-bold">2018 &mdash; 2020</span>
+                            </div>
+                            <p class="text-xs font-bold text-pg-terracotta uppercase mb-2">Archivo Histórico y Colectivo Documental</p>
+                            <p data-i18n="cv.exp3_desc" class="text-xs sm:text-sm text-pg-ink/85 leading-relaxed">
+                                Investigación en hemerotecas, entrevistas de historia oral y cobertura gráfica de transformaciones urbanas en el litoral mediterráneo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Formación, Idiomas y Herramientas -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Formación Académica -->
+                    <div class="bg-pg-paper editorial-border editorial-shadow p-6">
+                        <h3 data-i18n="cv.edu_heading" class="font-bold text-sm uppercase tracking-wider pb-3 mb-4 editorial-border-b flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 bg-pg-sage editorial-border inline-block"></span>
+                            Formación Académica
+                        </h3>
+                        <ul class="space-y-4 text-xs sm:text-sm">
+                            <li>
+                                <p class="font-bold" data-i18n="cv.edu1_title">Máster en Periodismo de Investigación y Datos</p>
+                                <p class="text-pg-ink/75 text-xs">Universitat Pompeu Fabra (UPF) &middot; 2021</p>
+                            </li>
+                            <li>
+                                <p class="font-bold" data-i18n="cv.edu2_title">Grado en Periodismo y Comunicación</p>
+                                <p class="text-pg-ink/75 text-xs">Universitat Autònoma de Barcelona (UAB) &middot; 2016 &mdash; 2020</p>
+                            </li>
+                            <li>
+                                <p class="font-bold" data-i18n="cv.edu3_title">Posgrado en Fotoperiodismo y Narrativa Documental</p>
+                                <p class="text-pg-ink/75 text-xs">IEFC Barcelona &middot; 2019</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Idiomas y Competencias -->
+                    <div class="bg-pg-clay editorial-border editorial-shadow p-6">
+                        <h3 data-i18n="cv.skills_heading" class="font-bold text-sm uppercase tracking-wider pb-3 mb-4 editorial-border-b flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 bg-pg-mint editorial-border inline-block"></span>
+                            Idiomas &amp; Habilidades
+                        </h3>
+
+                        <div class="grid grid-cols-3 gap-2 mb-5 text-center text-xs">
+                            <div class="bg-pg-paper editorial-border p-2">
+                                <span class="block font-bold">Català</span>
+                                <span class="text-[11px] text-pg-terracotta font-bold">Nativo / C2</span>
+                            </div>
+                            <div class="bg-pg-paper editorial-border p-2">
+                                <span class="block font-bold">Castellano</span>
+                                <span class="text-[11px] text-pg-terracotta font-bold">Nativo / C2</span>
+                            </div>
+                            <div class="bg-pg-paper editorial-border p-2">
+                                <span class="block font-bold">English</span>
+                                <span class="text-[11px] text-pg-terracotta font-bold">Profesional / C1</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                            <span class="px-2.5 py-1 bg-pg-mint editorial-border">Crónica narrativa</span>
+                            <span class="px-2.5 py-1 bg-pg-mint editorial-border">Transparencia y FOIA</span>
+                            <span class="px-2.5 py-1 bg-pg-mint editorial-border">Fotografía documental</span>
+                            <span class="px-2.5 py-1 bg-pg-mint editorial-border">Audio / Podcast</span>
+                            <span class="px-2.5 py-1 bg-pg-mint editorial-border">OSINT &amp; Verificación</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         6. CONTACTO (BUZÓN DE CAMPO Y COLABORACIONES)
+    ========================================================== -->
+    <section id="contacto" class="py-16 bg-pg-terracotta text-pg-paper">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Información directa -->
+                <div class="lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 bg-pg-mint text-pg-ink editorial-border text-xs font-bold uppercase tracking-widest mb-4">
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="contact.kicker">05 &middot; CONTACTO DIRECTO</span>
+                        </span>
+                        <h2 data-i18n="contact.title" class="font-editorial text-3xl sm:text-4xl font-bold mb-4">
+                            Envía una pista, un encargo o una historia.
+                        </h2>
+                        <p data-i18n="contact.subtitle" class="text-sm leading-relaxed text-pg-paper/95 mb-6">
+                            Disponible para reportajes por encargo, coberturas territoriales, proyectos documentales o filtraciones ciudadanas con garantía de confidencialidad.
+                        </p>
+
+                        <div class="space-y-3 text-xs sm:text-sm">
+                            <div class="p-3.5 bg-pg-paper text-pg-ink editorial-border flex items-center gap-3">
+                                <span class="w-8 h-8 bg-pg-mint editorial-border flex items-center justify-center shrink-0">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                </span>
+                                <div>
+                                    <span class="block text-[10px] uppercase font-bold text-pg-terracotta">Redacción</span>
+                                    <span class="font-bold">redaccion@paugarrido.press</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 bg-pg-paper text-pg-ink editorial-border flex items-center gap-3">
+                                <span class="w-8 h-8 bg-pg-sage editorial-border flex items-center justify-center shrink-0">
+                                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                </span>
+                                <div>
+                                    <span class="block text-[10px] uppercase font-bold text-pg-terracotta">Canal seguro / Signal</span>
+                                    <span class="font-bold">+34 600 00 00 00 (Confidencial)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-pg-paper/30 text-xs text-pg-mint flex items-center gap-2">
+                        <span class="w-2 h-2 bg-pg-mint inline-block"></span>
+                        <span data-i18n="contact.note">Respuesta habitual en menos de 24 horas.</span>
+                    </div>
+                </div>
+
+                <!-- Formulario -->
+                <div class="lg:col-span-7 bg-pg-paper text-pg-ink editorial-border editorial-shadow p-6 sm:p-8">
+                    <form id="contact-form" class="space-y-4" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" data-i18n="contact.label_name" class="block text-xs font-bold uppercase mb-1.5">Nombre o medio *</label>
+                                <input type="text" id="name" name="name" required class="w-full px-3.5 py-2.5 bg-pg-sand editorial-border text-sm focus:outline-none focus:bg-pg-mint/30">
+                            </div>
+                            <div>
+                                <label for="email" data-i18n="contact.label_email" class="block text-xs font-bold uppercase mb-1.5">Correo electrónico *</label>
+                                <input type="email" id="email" name="email" required class="w-full px-3.5 py-2.5 bg-pg-sand editorial-border text-sm focus:outline-none focus:bg-pg-mint/30">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="subject" data-i18n="contact.label_subject" class="block text-xs font-bold uppercase mb-1.5">Motivo del mensaje</label>
+                            <select id="subject" name="subject" class="w-full px-3.5 py-2.5 bg-pg-sand editorial-border text-sm focus:outline-none focus:bg-pg-mint/30">
+                                <option value="encargo" data-i18n="contact.opt_commission">Encargo periodístico / Colaboración</option>
+                                <option value="pista" data-i18n="contact.opt_tip">Pista informativa o testimonio</option>
+                                <option value="proyecto" data-i18n="contact.opt_project">Propuesta de proyecto documental</option>
+                                <option value="otro" data-i18n="contact.opt_other">Consulta general</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" data-i18n="contact.label_message" class="block text-xs font-bold uppercase mb-1.5">Mensaje *</label>
+                            <textarea id="message" name="message" rows="4" required class="w-full px-3.5 py-2.5 bg-pg-sand editorial-border text-sm focus:outline-none focus:bg-pg-mint/30"></textarea>
+                        </div>
+
+                        <div id="form-feedback" class="hidden p-3.5 editorial-border text-xs font-bold"></div>
+
+                        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-pg-mint text-pg-ink font-bold text-xs uppercase tracking-wider editorial-border editorial-shadow-sm hover:bg-pg-sage transition-colors cursor-pointer">
+                            <span data-i18n="contact.submit">Despachar mensaje</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PIE DE PÁGINA
+    ========================================================== -->
+    <footer class="bg-pg-ink text-pg-paper py-8 editorial-border-t">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-3">
+                <span class="w-3 h-3 bg-pg-mint inline-block"></span>
+                <span class="font-bold tracking-[0.15em] uppercase">PAU GARRIDO</span>
+                <span class="text-pg-paper/60">&middot;</span>
+                <span data-i18n="brand.tagline" class="text-pg-paper/85">periodismo de terreno &middot; sense pausa</span>
+            </div>
+            <p data-i18n="footer.rights" class="text-pg-paper/70 text-center sm:text-right">
+                &copy; 2026 Pau Garrido. Todos los derechos reservados. Listo para GitHub Pages.
+            </p>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         MODAL DE LECTURA (PROYECTOS Y TRABAJOS)
+    ========================================================== -->
+    <div id="reader-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-pg-ink/75 p-4 overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="bg-pg-paper editorial-border editorial-shadow max-w-2xl w-full my-8 overflow-hidden">
+            <div class="bg-pg-clay px-5 py-3.5 editorial-border-b flex items-center justify-between">
+                <span id="modal-kicker" class="px-2.5 py-0.5 bg-pg-mint editorial-border text-[11px] font-bold uppercase"></span>
+                <button id="close-modal-btn" type="button" class="p-1.5 bg-pg-paper editorial-border hover:bg-pg-mint transition-colors cursor-pointer" aria-label="Cerrar">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8 max-h-[78vh] overflow-y-auto">
+                <img id="modal-image" src="" alt="" class="w-full h-56 sm:h-64 object-cover editorial-border mb-5">
+                <p id="modal-meta" class="text-xs font-bold uppercase text-pg-terracotta mb-2"></p>
+                <h3 id="modal-title" class="font-editorial text-2xl sm:text-3xl font-bold leading-tight mb-4"></h3>
+                <div id="modal-body" class="space-y-3 text-sm leading-relaxed text-pg-ink/90"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT: DATOS TRILINGÜES (CAT / ESP / ENG) + LÓGICA
+    ========================================================== -->
+    <script>
+        const TRANSLATIONS = {
+            es: {
+                brand: { tagline: 'periodismo de terreno · sense pausa' },
+                nav: {
+                    projects: 'Proyectos',
+                    works: 'Trabajos',
+                    about: 'Sobre mí',
+                    cv: 'CV',
+                    contact: 'Contacto'
+                },
+                hero: {
+                    kicker: 'BRIEFING DE MARCA PERSONAL · CUADERNO DE CAMPO',
+                    badge: 'Crónica territorial · Investigación · Fotoperiodismo',
+                    headline: 'Contar el territorio desde dentro para que lo que ocurre en los márgenes importe en el centro.',
+                    lead: 'Soy <strong>Pau Garrido</strong>. Ejerzo un periodismo de terreno, sin prisa pero <em>sense pausa</em>: camino los barrios, las comarcas y los conflictos cotidianos para documentar historias reales con rigor verificable y mirada humana.',
+                    cta_projects: 'Ver proyectos',
+                    cta_works: 'Explorar trabajos',
+                    sparrow_title: 'EL SÍMBOLO DEL GORRIÓN MENSAJERO',
+                    sparrow_desc: 'Un ave cercana, de calle y campo, que transporta despachos esenciales sin ruido innecesario: el vínculo directo entre quien vive la noticia y quien la lee.',
+                    how_kicker: '01 · METODOLOGÍA',
+                    how_tag: 'En el terreno',
+                    how_title: '¿Cómo lo hago?',
+                    how_intro: 'Sustituyo la inmediatez del despacho por la presencia sostenida. Cada pieza parte de tres fases de trabajo artesanal:',
+                    how_step1: '<strong>Escucha activa a pie de calle:</strong> tiempo compartido con fuentes directas antes de encender la grabadora o la cámara.',
+                    how_step2: '<strong>Contraste documental y datos:</strong> verificación cruzada con archivos públicos, informes técnicos y voces plurales.',
+                    how_step3: '<strong>Narrativa dual texto + imagen:</strong> crónica escrita limpia acompañada de fotografía documental con luz natural.',
+                    impact_kicker: '02 · PROPÓSITO E IMPACTO',
+                    impact_tag: 'Incidencia social',
+                    impact_title: '¿De qué manera quiero influenciar?',
+                    impact_intro: 'Busco que cada historia deje huella más allá del titular del día, generando conversación pública útil y memoria colectiva:',
+                    impact_step1: '<strong>Descentralizar la agenda mediática:</strong> dar visibilidad a territorios rurales, barrios obreros y realidades invisibilizadas.',
+                    impact_step2: '<strong>Fomentar la empatía crítica:</strong> humanizar las cifras económicas y climáticas sin caer en el sensacionalismo.',
+                    impact_step3: '<strong>Impulsar rendición de cuentas:</strong> aportar pruebas periodísticas rigurosas que interpelen a instituciones y ciudadanía.'
+                },
+                projects: {
+                    kicker: '01 · SERIES Y DOSSIERES',
+                    title: 'Proyectos de largo recorrido',
+                    subtitle: 'Investigaciones transmedia, coberturas territoriales y formatos documentales desarrollados durante meses sobre el terreno.',
+                    filter_all: 'Todos (3)',
+                    filter_ongoing: 'En curso',
+                    filter_published: 'Publicados',
+                    status_ongoing: 'En curso',
+                    status_published: 'Publicado',
+                    open_dossier: 'Abrir dossier'
+                },
+                works: {
+                    kicker: '02 · EXPERIENCIA',
+                    title: 'Trabajos publicados',
+                    subtitle: 'Crónicas, entrevistas y reportajes gráficos publicados en prensa escrita, medios digitales independientes y agencias.',
+                    filter_all: 'Todos',
+                    filter_chronicle: 'Crónica',
+                    filter_investigation: 'Investigación',
+                    filter_photo: 'Fotoperiodismo',
+                    read_work: 'Leer pieza'
+                },
+                about: {
+                    kicker: '03 · SOBRE MÍ',
+                    location: 'Barcelona · Territorio Mediterráneo',
+                    title: 'El oficio de mirar despacio cuando todo exige prisa.',
+                    p1: 'Entendí el periodismo lejos de las ruedas de prensa: en las plazas de pueblo, en los turnos de noche de las fábricas y en las mesas de cocina donde la gente comparte lo que nunca sale en los comunicados oficiales.',
+                    p2: 'El lema <strong>«sense pausa»</strong> resume mi compromiso con la continuidad: no basta con llegar cuando estalla el titular; hay que volver meses después para comprobar qué cambió y qué sigue pendiente.',
+                    v1_title: 'Rigor verificable',
+                    v1_desc: 'Cada dato se contrasta con al menos dos fuentes independientes y documentación primaria.',
+                    v2_title: 'Proximidad respetuosa',
+                    v2_desc: 'Trato honesto con las personas entrevistadas, protegiendo siempre a las fuentes vulnerables.',
+                    v3_title: 'Independencia editorial',
+                    v3_desc: 'Sin ataduras partidistas ni corporativas; el único compromiso es con la utilidad pública.',
+                    v4_title: 'Mirada dual',
+                    v4_desc: 'Integración orgánica de palabra y fotografía para construir relatos completos e inmersivos.'
+                },
+                cv: {
+                    kicker: '04 · CURRÍCULUM VITAE',
+                    title: 'Trayectoria y Formación',
+                    print_btn: 'Imprimir / Guardar CV en PDF',
+                    exp_heading: 'Experiencia en Redacción y Terreno',
+                    exp1_role: 'Periodista Freelance & Corresponsal Territorial',
+                    exp1_desc: 'Producción de crónicas sociales, investigaciones ambientales y reportajes fotográficos en Cataluña, Comunidad Valenciana y áreas rurales del interior peninsular.',
+                    exp2_role: 'Redactor de Sociedad y Crónica Local',
+                    exp2_desc: 'Cobertura diaria de movimientos vecinales, vivienda, servicios públicos y tejido asociativo. Edición de boletines semanales y coordinación de piezas multimedia.',
+                    exp3_role: 'Colaborador de Documentación y Fotoperiodismo',
+                    exp3_desc: 'Investigación en hemerotecas, entrevistas de historia oral y cobertura gráfica de transformaciones urbanas en el litoral mediterráneo.',
+                    edu_heading: 'Formación Académica',
+                    edu1_title: 'Máster en Periodismo de Investigación y Datos',
+                    edu2_title: 'Grado en Periodismo y Comunicación',
+                    edu3_title: 'Posgrado en Fotoperiodismo y Narrativa Documental',
+                    skills_heading: 'Idiomas & Habilidades'
+                },
+                contact: {
+                    kicker: '05 · CONTACTO DIRECTO',
+                    title: 'Envía una pista, un encargo o una historia.',
+                    subtitle: 'Disponible para reportajes por encargo, coberturas territoriales, proyectos documentales o filtraciones ciudadanas con garantía de confidencialidad.',
+                    note: 'Respuesta habitual en menos de 24 horas.',
+                    label_name: 'Nombre o medio *',
+                    label_email: 'Correo electrónico *',
+                    label_subject: 'Motivo del mensaje',
+                    opt_commission: 'Encargo periodístico / Colaboración',
+                    opt_tip: 'Pista informativa o testimonio',
+                    opt_project: 'Propuesta de proyecto documental',
+                    opt_other: 'Consulta general',
+                    label_message: 'Mensaje *',
+                    submit: 'Despachar mensaje',
+                    err_required: 'Por favor, completa todos los campos obligatorios antes de enviar el despacho.',
+                    err_email: 'Introduce una dirección de correo electrónico válida.',
+                    success: 'Despacho enviado. El gorrión mensajero ya lleva tu nota a la mesa de Pau Garrido.'
+                },
+                footer: {
+                    rights: '© 2026 Pau Garrido. Todos los derechos reservados. Listo para GitHub Pages.'
+                },
+                dateLocale: 'es-ES'
+            },
+
+            ca: {
+                brand: { tagline: 'periodisme de terreny · sense pausa' },
+                nav: {
+                    projects: 'Projectes',
+                    works: 'Treballs',
+                    about: 'Sobre mi',
+                    cv: 'CV',
+                    contact: 'Contacte'
+                },
+                hero: {
+                    kicker: 'BRÍFING DE MARCA PERSONAL · QUADERN DE CAMP',
+                    badge: 'Crònica territorial · Investigació · Fotoperiodisme',
+                    headline: 'Explicar el territori des de dins perquè allò que passa als marges importi al centre.',
+                    lead: 'Sóc <strong>Pau Garrido</strong>. Exerceixo un periodisme de terreny, sense pressa però <em>sense pausa</em>: camino els barris, les comarques i els conflictes quotidians per documentar històries reals amb rigor verificable i mirada humana.',
+                    cta_projects: 'Veure projectes',
+                    cta_works: 'Explorar treballs',
+                    sparrow_title: 'EL SÍMBOL DEL PARDAL MISSATGER',
+                    sparrow_desc: 'Un ocell proper, de carrer i camp, que transporta despatxos essencials sense soroll innecessari: el vincle directe entre qui viu la notícia i qui la llegeix.',
+                    how_kicker: '01 · METODOLOGIA',
+                    how_tag: 'Al terreny',
+                    how_title: 'Com ho faig?',
+                    how_intro: 'Substitueixo la immediatesa del despatx per la presència sostinguda. Cada peça parteix de tres fases de treball artesanal:',
+                    how_step1: '<strong>Escolta activa a peu de carrer:</strong> temps compartit amb fonts directes abans d’encendre la gravadora o la càmera.',
+                    how_step2: '<strong>Contrast documental i dades:</strong> verificació creuada amb arxius públics, informes tècnics i veus plurals.',
+                    how_step3: '<strong>Narrativa dual text + imatge:</strong> crònica escrita neta acompanyada de fotografia documental amb llum natural.',
+                    impact_kicker: '02 · PROPÒSIT I IMPACTE',
+                    impact_tag: 'Incidència social',
+                    impact_title: 'De quina manera vull influenciar?',
+                    impact_intro: 'Busco que cada història deixi empremta més enllà del titular del dia, generant conversa pública útil i memòria col·lectiva:',
+                    impact_step1: '<strong>Descentralitzar l’agenda mediàtica:</strong> donar visibilitat a territoris rurals, barris obrers i realitats invisibilitzades.',
+                    impact_step2: '<strong>Fomentar l’empatia crítica:</strong> humanitzar les xifres econòmiques i climàtiques sense caure en el sensacionalisme.',
+                    impact_step3: '<strong>Impulsar rendició de comptes:</strong> aportar proves periodístiques rigoroses que interpel·lin institucions i ciutadania.'
+                },
+                projects: {
+                    kicker: '01 · SÈRIES I DOSSIERS',
+                    title: 'Projectes de llarg recorregut',
+                    subtitle: 'Investigacions transmèdia, cobertures territorials i formats documentals desenvolupats durant mesos sobre el terreny.',
+                    filter_all: 'Tots (3)',
+                    filter_ongoing: 'En curs',
+                    filter_published: 'Publicats',
+                    status_ongoing: 'En curs',
+                    status_published: 'Publicat',
+                    open_dossier: 'Obrir dossier'
+                },
+                works: {
+                    kicker: '02 · EXPERIENCIA',
+                    title: 'Treballs publicats',
+                    subtitle: 'Cròniques, entrevistes i reportatges gràfics publicats en premsa escrita, mitjans digitals independents i agències.',
+                    filter_all: 'Tots',
+                    filter_chronicle: 'Crònica',
+                    filter_investigation: 'Investigació',
+                    filter_photo: 'Fotoperiodisme',
+                    read_work: 'Llegir peça'
+                },
+                about: {
+                    kicker: '03 · SOBRE MI',
+                    location: 'Barcelona · Territori Mediterrani',
+                    title: 'L’ofici de mirar a poc a poc quan tot exigeix pressa.',
+                    p1: 'Vaig entendre el periodisme lluny de les rodes de premsa: a les places de poble, als torns de nit de les fàbriques i a les taules de cuina on la gent comparteix allò que mai surt als comunicats oficials.',
+                    p2: 'El lema <strong>«sense pausa»</strong> resumeix el meu compromís amb la continuïtat: no n’hi ha prou d’arribar quan esclata el titular; cal tornar mesos després per comprovar què ha canviat i què continua pendent.',
+                    v1_title: 'Rigor verificable',
+                    v1_desc: 'Cada dada es contrasta amb almenys dues fonts independents i documentació primària.',
+                    v2_title: 'Proximitat respectuosa',
+                    v2_desc: 'Tracte honest amb les persones entrevistades, protegint sempre les fonts vulnerables.',
+                    v3_title: 'Independència editorial',
+                    v3_desc: 'Sense lligams partidistes ni corporatius; l’únic compromís és amb la utilitat pública.',
+                    v4_title: 'Mirada dual',
+                    v4_desc: 'Integració orgànica de paraula i fotografia per construir relats complets i immersius.'
+                },
+                cv: {
+                    kicker: '04 · CURRÍCULUM VITAE',
+                    title: 'Trajectòria i Formació',
+                    print_btn: 'Imprimir / Desar CV en PDF',
+                    exp_heading: 'Experiència en Redacció i Terreny',
+                    exp1_role: 'Periodista Freelance & Corresponsal Territorial',
+                    exp1_desc: 'Producció de cròniques socials, investigacions ambientals i reportatges fotogràfics a Catalunya, el País Valencià i zones rurals de l’interior.',
+                    exp2_role: 'Redactor de Societat i Crònica Local',
+                    exp2_desc: 'Cobertura diària de moviments veïnals, habitatge, serveis públics i teixit associatiu. Edició de butlletins setmanals i coordinació de peces multimèdia.',
+                    exp3_role: 'Col·laborador de Documentació i Fotoperiodisme',
+                    exp3_desc: 'Recerca en hemeroteques, entrevistes d’història oral i cobertura gràfica de transformacions urbanes al litoral mediterrani.',
+                    edu_heading: 'Formació Acadèmica',
+                    edu1_title: 'Màster en Periodisme d’Investigació i Dades',
+                    edu2_title: 'Grau en Periodisme i Comunicació',
+                    edu3_title: 'Postgrau en Fotoperiodisme i Narrativa Documental',
+                    skills_heading: 'Idiomes & Habilitats'
+                },
+                contact: {
+                    kicker: '05 · CONTACTE DIRECTE',
+                    title: 'Envia una pista, un encàrrec o una història.',
+                    subtitle: 'Disponible per a reportatges per encàrrec, cobertures territorials, projectes documentals o filtracions ciutadanes amb garantia de confidencialitat.',
+                    note: 'Resposta habitual en menys de 24 hores.',
+                    label_name: 'Nom o mitjà *',
+                    label_email: 'Correu electrònic *',
+                    label_subject: 'Motiu del missatge',
+                    opt_commission: 'Encàrrec periodístic / Col·laboració',
+                    opt_tip: 'Pista informativa o testimoni',
+                    opt_project: 'Proposta de projecte documental',
+                    opt_other: 'Consulta general',
+                    label_message: 'Missatge *',
+                    submit: 'Despatxar missatge',
+                    err_required: 'Si us plau, omple tots els camps obligatoris abans d’enviar el despatx.',
+                    err_email: 'Introdueix una adreça de correu electrònic vàlida.',
+                    success: 'Despatx enviat. El pardal missatger ja porta la teva nota a la taula de Pau Garrido.'
+                },
+                footer: {
+                    rights: '© 2026 Pau Garrido. Tots els drets reservats. Preparat per a GitHub Pages.'
+                },
+                dateLocale: 'ca-ES'
+            },
+
+            en: {
+                brand: { tagline: 'field journalism · sense pausa' },
+                nav: {
+                    projects: 'Projects',
+                    works: 'Works',
+                    about: 'About',
+                    cv: 'CV',
+                    contact: 'Contact'
+                },
+                hero: {
+                    kicker: 'PERSONAL BRAND BRIEFING · FIELD NOTEBOOK',
+                    badge: 'Territorial Chronicle · Investigation · Photojournalism',
+                    headline: 'Reporting the territory from within so that what happens on the margins matters at the center.',
+                    lead: 'I am <strong>Pau Garrido</strong>. I practice field journalism, unhurried yet <em>sense pausa</em> (relentless): walking neighborhoods, rural counties, and everyday conflicts to document real stories with verifiable rigor and a human lens.',
+                    cta_projects: 'View projects',
+                    cta_works: 'Explore works',
+                    sparrow_title: 'THE MESSENGER SPARROW EMBLEM',
+                    sparrow_desc: 'A grounded bird of street and countryside carrying essential dispatches without unnecessary noise: the direct link between those living the story and those reading it.',
+                    how_kicker: '01 · METHODOLOGY',
+                    how_tag: 'On the ground',
+                    how_title: 'How do I do it?',
+                    how_intro: 'I replace desk immediacy with sustained physical presence. Every story grows out of three handcrafted stages:',
+                    how_step1: '<strong>Active street-level listening:</strong> unhurried time spent with firsthand sources before turning on a recorder or camera.',
+                    how_step2: '<strong>Documentary & data cross-checking:</strong> verification against public archives, technical reports, and plural voices.',
+                    how_step3: '<strong>Dual word + image storytelling:</strong> clean long-form writing paired with natural-light documentary photography.',
+                    impact_kicker: '02 · PURPOSE & IMPACT',
+                    impact_tag: 'Social agency',
+                    impact_title: 'How do I aim to influence?',
+                    impact_intro: 'I strive for every story to leave a mark beyond the daily news cycle, fostering constructive public debate and collective memory:',
+                    impact_step1: '<strong>Decentralize the media agenda:</strong> bring rural territories, working-class districts, and overlooked realities into focus.',
+                    impact_step2: '<strong>Foster critical empathy:</strong> humanize economic and climate statistics without resorting to sensationalism.',
+                    impact_step3: '<strong>Drive public accountability:</strong> provide rigorous journalistic evidence that challenges institutions and empowers citizens.'
+                },
+                projects: {
+                    kicker: '01 · SERIES & DOSSIERS',
+                    title: 'Long-form Projects',
+                    subtitle: 'Transmedia investigations, territorial coverage, and documentary formats developed over months in the field.',
+                    filter_all: 'All (3)',
+                    filter_ongoing: 'Ongoing',
+                    filter_published: 'Published',
+                    status_ongoing: 'Ongoing',
+                    status_published: 'Published',
+                    open_dossier: 'Open dossier'
+                },
+                works: {
+                    kicker: '02 · SELECTED ARCHIVE',
+                    title: 'Published Works',
+                    subtitle: 'Chronicles, interviews, and photo essays published in print newspapers, independent digital outlets, and agencies.',
+                    filter_all: 'All',
+                    filter_chronicle: 'Chronicle',
+                    filter_investigation: 'Investigation',
+                    filter_photo: 'Photojournalism',
+                    read_work: 'Read piece'
+                },
+                about: {
+                    kicker: '03 · ABOUT ME',
+                    location: 'Barcelona · Mediterranean Territory',
+                    title: 'The craft of looking slowly when everything demands haste.',
+                    p1: 'I learned journalism far from press conferences: in village squares, on factory night shifts, and around kitchen tables where people share what never appears in official press releases.',
+                    p2: 'The motto <strong>“sense pausa”</strong> captures my commitment to continuity: showing up when headlines break is not enough; you have to return months later to see what changed and what remains unresolved.',
+                    v1_title: 'Verifiable rigor',
+                    v1_desc: 'Every figure is cross-checked against at least two independent sources and primary records.',
+                    v2_title: 'Respectful proximity',
+                    v2_desc: 'Honest engagement with interviewees, always safeguarding vulnerable sources.',
+                    v3_title: 'Editorial independence',
+                    v3_desc: 'Free from partisan or corporate ties; accountable solely to the public interest.',
+                    v4_title: 'Dual perspective',
+                    v4_desc: 'Organic integration of text and photography to build immersive, complete narratives.'
+                },
+                cv: {
+                    kicker: '04 · CURRICULUM VITAE',
+                    title: 'Experience & Education',
+                    print_btn: 'Print / Save CV as PDF',
+                    exp_heading: 'Newsroom & Field Experience',
+                    exp1_role: 'Freelance Journalist & Territorial Correspondent',
+                    exp1_desc: 'Production of social chronicles, environmental investigations, and photo essays across Catalonia, Valencia, and inland rural Spain.',
+                    exp2_role: 'Society & Local Affairs Reporter',
+                    exp2_desc: 'Daily coverage of neighborhood movements, housing, public services, and grassroots associations. Weekly newsletter editing and multimedia coordination.',
+                    exp3_role: 'Documentation & Photojournalism Contributor',
+                    exp3_desc: 'Newspaper archive research, oral history interviews, and visual coverage of urban transformations along the Mediterranean coast.',
+                    edu_heading: 'Academic Background',
+                    edu1_title: 'Master in Investigative & Data Journalism',
+                    edu2_title: 'B.A. in Journalism and Communication',
+                    edu3_title: 'Postgraduate Diploma in Photojournalism & Documentary Narrative',
+                    skills_heading: 'Languages & Skills'
+                },
+                contact: {
+                    kicker: '05 · DIRECT CONTACT',
+                    title: 'Send a tip, a commission, or a story.',
+                    subtitle: 'Available for commissioned features, territorial coverage, documentary projects, or confidential citizen tips.',
+                    note: 'Typical response time under 24 hours.',
+                    label_name: 'Name or outlet *',
+                    label_email: 'Email address *',
+                    label_subject: 'Subject',
+                    opt_commission: 'Editorial commission / Collaboration',
+                    opt_tip: 'News tip or testimony',
+                    opt_project: 'Documentary project proposal',
+                    opt_other: 'General inquiry',
+                    label_message: 'Message *',
+                    submit: 'Dispatch message',
+                    err_required: 'Please complete all required fields before dispatching your message.',
+                    err_email: 'Please enter a valid email address.',
+                    success: 'Message dispatched. The messenger sparrow is carrying your note to Pau Garrido’s desk.'
+                },
+                footer: {
+                    rights: '© 2026 Pau Garrido. All rights reserved. Ready for GitHub Pages.'
+                },
+                dateLocale: 'en-GB'
+            }
+        };
+
+        const PROJECTS_DATA = [
+            {
+                id: 1,
+                status: 'en-curso',
+                image: '',
+                year: '2025 — 2026',
+                es: {
+                    title: 'SAHARA',
+                    summary: 'Serie documental , el relevo generacional agrícola y el impacto de las macroplantas energéticas en comarcas despobladas.',
+                    methodology: '42 entrevistas en 14 municipios, análisis de concesiones hídricas mediante ley de transparencia y archivo fotográfico estacional.',
+                    impact: 'Citado en comisiones parlamentarias de agricultura y debatido en tres asambleas vecinales comarcales.'
+                },
+                ca: {
+                    title: 'SAHARA',
+                    summary: 'Sèrie documental , el relleu generacional agrari i l’impacte de les macroplantes energètiques en comarques despoblades.',
+                    methodology: '42 entrevistes en 14 municipis, anàlisi de concessions hídriques via llei de transparència i arxiu fotogràfic estacional.',
+                    impact: 'Citat en comissions parlamentàries d’agricultura i debatut en tres assemblees veïnals comarcals.'
+                },
+                en: {
+                    title: 'SAHARA',
+                    summary: 'Six-part documentary, generational farming succession, and large-scale energy projects in depopulated counties.',
+                    methodology: '42 interviews across 14 municipalities, FOIA analysis of water concessions, and seasonal photo documentation.',
+                    impact: 'Cited in parliamentary agriculture committees and debated across three regional town-hall assemblies.'
+                }
+            },
+            {
+                id: 2,
+                status: 'publicado',
+                image: '',
+                year: '2024',
+                es: {
+                    title: 'Puertas Adentro: Radiografía del alquiler en barrios portuarios',
+                    summary: 'Investigación periodística sobre la transformación residencial de antiguos barrios marítimos y las redes de apoyo mutuo frente a la expulsión vecinal.',
+                    methodology: 'Cruce de datos catastrales con testimonios de 30 familias inquilinas y seguimiento judicial durante ocho meses.',
+                    impact: 'Premio de Periodismo Local 2024 y exposición fotográfica itinerante en centros cívicos de barrio.'
+                },
+                ca: {
+                    title: 'Portes Endins: Radiografia del lloguer als barris portuaris',
+                    summary: 'Investigació periodística sobre la transformació residencial d’antics barris marítims i les xarxes de suport mutu davant l’expulsió veïnal.',
+                    methodology: 'Encreuament de dades cadastrals amb testimonis de 30 famílies llogateres i seguiment judicial durant vuit mesos.',
+                    impact: 'Premi de Periodisme Local 2024 i exposició fotogràfica itinerant en centres cívics de barri.'
+                },
+                en: {
+                    title: 'Behind Closed Doors: Rent Pressures in Port Neighborhoods',
+                    summary: 'Investigative series into residential transformation in historic maritime districts and mutual-aid networks resisting displacement.',
+                    methodology: 'Cross-referencing land registry data with testimonies from 30 tenant households and eight months of court monitoring.',
+                    impact: '2024 Local Journalism Award winner and traveling photo exhibition across neighborhood civic centers.'
+                }
+            },
+            {
+                id: 3,
+                status: 'publicado',
+                image: '',
+                year: '2023',
+                es: {
+                    title: 'EVENTOS',
+                    summary: 'Archivo multimedia que combina crónica escrita, retratos en blanco y negro y paisajes sonoros de los últimos talleres tradicionales en activo.',
+                    methodology: 'Inmersión en 18 talleres de forja, cerámica, cordelería y carpintería de ribera del arco mediterráneo.',
+                    impact: 'Incorporado como fondo documental en dos museos etnológicos locales.'
+                },
+                ca: {
+                    title: 'EVENTS',
+                    summary: 'Arxiu multimèdia que combina crònica escrita, retrats en blanc i negre i paisatges sonors dels darrers tallers tradicionals en actiu.',
+                    methodology: 'Immersió en 18 tallers de forja, ceràmica, corderia i fusteria de ribera de l’arc mediterrani.',
+                    impact: 'Incorporat com a fons documental en dos museus etnològics locals.'
+                },
+                en: {
+                    title: 'EVENTS',
+                    summary: 'Multimedia archive combining written chronicles, black-and-white portraits, and soundscapes of the last active traditional workshops.',
+                    methodology: 'Field immersion across 18 blacksmith, ceramic, ropemaking, and wooden boatbuilding workshops along the Mediterranean.',
+                    impact: 'Acquired as a permanent documentary collection by two regional ethnological museums.'
+                }
+            }
+        ];
+
+        const WORKS_DATA = [
+            {
+                id: 101,
+                category: 'cronica',
+                date: '14 NOV 2025',
+                outlet: 'Revista Territori',
+                image: '',
+                es: {
+                    catLabel: 'Crónica',
+                    title: 'Manifestaciones Barcelona',
+                    excerpt: 'Viaje de ida y vuelta junto a estudiantes, enfermeras y jubilados que dependen de una única línea comarcal para conectarse con la capital.',
+                    content: [
+                        'A las 5:45 de la madrugada, cuando la helada todavía blanquea los márgenes de la carretera comarcal, el motor del autobús de línea rompe el silencio de la plaza.',
+                        'Durante tres semanas recorrí este trayecto diario para escuchar qué significa vivir a noventa minutos del hospital más cercano. Cada parada es una pequeña asamblea improvisada donde se miden los recortes en transporte público.'
+                    ]
+                },
+                ca: {
+                    catLabel: 'Crònica',
+                    title: 'Manifestació Barna',
+                    excerpt: 'Viatge d’anada i tornada al costat d’estudiants, infermeres i jubilats que depenen d’una única línia comarcal per connectar-se amb la capital.',
+                    content: [
+                        'A les 5:45 de la matinada, quan la gebrada encara blanqueja els marges de la carretera comarcal, el motor de l’autobús de línia trenca el silenci de la plaça.',
+                        'Durant tres setmanes vaig recórrer aquest trajecte diari per escoltar què significa viure a noranta minuts de l’hospital més proper. Cada parada és una petita assemblea improvisada.'
+                    ]
+                },
+                en: {
+                    catLabel: 'Chronicle',
+                    title: 'Manifestation Barna',
+                    excerpt: 'A round-trip journey alongside students, nurses, and retirees who rely on a single county bus route to reach the provincial capital.',
+                    content: [
+                        'At 5:45 a.m., while frost still coats the shoulders of the county road, the regional bus engine breaks the silence of the village square.',
+                        'For three weeks I rode this daily route to understand what living ninety minutes from the nearest hospital truly entails.'
+                    ]
+                }
+            },
+            {
+                id: 102,
+                category: 'investigacion',
+                date: '02 OCT 2025',
+                outlet: 'Quadern Públic',
+                image: '',
+                es: {
+                    catLabel: 'Investigación',
+                    title: 'Doce horas de resistencia',
+                    excerpt: 'Análisis de 1.200 operaciones registrales revela la concentración silenciosa de fincas de regadío en manos de sociedades gestoras.',
+                    content: [
+                        'Detrás del cambio de paisaje en el valle del Ebro no solo hay sequía: hay una transformación profunda en la propiedad de la tierra.',
+                        'El análisis cruzado de notas simples del Registro de la Propiedad y subvenciones agrarias demuestra cómo el pequeño agricultor pierde capacidad de negociación frente a grandes carteras.'
+                    ]
+                },
+                ca: {
+                    catLabel: 'Investigació',
+                    title: 'Dotze hores de resistència massiva aturen el desnonament del bloc Llenguadoc a Barcelona',
+                    excerpt: 'L’anàlisi de 1.200 operacions registrals revela la concentració silenciosa de finques de regadiu en mans de societats gestores.',
+                    content: [
+                        'Darrere del canvi de paisatge a la vall de l’Ebre no només hi ha sequera: hi ha una transformació profunda en la propietat de la terra.',
+                        'L’anàlisi creuada de notes simples del Registre de la Propietat i subvencions agràries demostra com el petit pagès perd capacitat de negociació.'
+                    ]
+                },
+                en: {
+                    catLabel: 'Investigation',
+                    title: 'Who Owns Farmland: The Quiet Rise of Investment Funds',
+                    excerpt: 'An analysis of 1,200 land registry filings uncovers the silent consolidation of irrigated acreage by asset-management firms.',
+                    content: [
+                        'Behind the changing landscape of the Ebro valley lies more than drought: a profound shift in land ownership is underway.',
+                        'Cross-checking property deeds and agricultural subsidies reveals how smallholders lose bargaining power to institutional portfolios.'
+                    ]
+                }
+            },
+            {
+                id: 103,
+                category: 'fotoperiodismo',
+                date: '19 AGO 2025',
+                outlet: 'Mirada Documental',
+                image: '',
+                es: {
+                    catLabel: 'Fotoperiodismo',
+                    title: 'EL sindicato de vivienda socialista',
+                    excerpt: 'Ensayo visual en blanco y negro sobre el trabajo nocturno en los puertos pesqueros artesanales del Mediterráneo.',
+                    content: [
+                        'Entre las dos y las cinco de la mañana, cuando las ciudades costeras duermen, la lonja trabaja a contrarreloj para clasificar las capturas de bajura.',
+                        'Esta serie fotográfica busca dignificar los gestos repetidos de rederas, estibadores y patrones de pequeñas embarcaciones familiares.'
+                    ]
+                },
+                ca: {
+                    catLabel: 'Fotoperiodisme',
+                    title: 'El Sindicat d’Habitatge Socialista detiene el desahucio de un matrimonio de 81 y 74 años en Badalona',
+                    excerpt: 'Assaig visual en blanc i negre sobre el treball nocturn als ports pesquers artesanals de la Mediterrània.',
+                    content: [
+                        'Entre les dues i les cinc de la matinada, quan les ciutats costaneres dormen, la llotja treballa a contrarellotge per classificar les captures de baixura.',
+                        'Aquesta sèrie fotogràfica busca dignificar els gestos repetits de xarxaires, estibadors i patrons de petites embarcacions familiars.'
+                    ]
+                },
+                en: {
+                    catLabel: 'Photojournalism',
+                    title: 'Dawn Shift at the Fish Auction: Faces Before Sunrise',
+                    excerpt: 'A black-and-white visual essay documenting night labor inside small-scale Mediterranean fishing ports.',
+                    content: [
+                        'Between two and five in the morning, while coastal cities sleep, the auction hall races against the clock to sort inshore catches.',
+                        'This photographic essay honors the rhythmic craft of net menders, dockworkers, and family-boat skippers.'
+                    ]
+                }
+            }
+        ];
+
+        // Estado global
+        let currentLang = 'es';
+        let currentProjectFilter = 'all';
+        let currentWorkFilter = 'all';
+
+        function refreshIcons() {
+            if (typeof window.lucide !== 'undefined' && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            refreshIcons();
+            setupLanguageSelector();
+            applyLanguage('es');
+
+            setupMobileMenu();
+            setupProjectFilters();
+            setupWorkFilters();
+            setupModals();
+            setupContactForm();
+        });
+
+        window.addEventListener('load', refreshIcons);
+
+        function getNestedValue(obj, path) {
+            return path.split('.').reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : null), obj);
+        }
+
+        function applyLanguage(lang) {
+            if (!TRANSLATIONS[lang]) return;
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            const dict = TRANSLATIONS[lang];
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const val = getNestedValue(dict, key);
+                if (val !== null) {
+                    el.innerHTML = val;
+                }
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-lang-btn') === lang;
+                btn.classList.toggle('bg-pg-mint', isSelected);
+                btn.classList.toggle('text-pg-ink', true);
+                btn.classList.toggle('bg-pg-paper', !isSelected);
+            });
+
+            const dateEl = document.getElementById('current-date');
+            if (dateEl) {
+                const now = new Date();
+                dateEl.textContent = now.toLocaleDateString(dict.dateLocale, {
+                    weekday: 'short',
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                }).toUpperCase();
+            }
+
+            renderProjects();
+            renderWorks();
+        }
+
+        function setupLanguageSelector() {
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const selectedLang = btn.getAttribute('data-lang-btn');
+                    applyLanguage(selectedLang);
+                });
+            });
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById('projects-grid');
+            if (!grid) return;
+
+            const dict = TRANSLATIONS[currentLang];
+            const filtered = currentProjectFilter === 'all'
+                ? PROJECTS_DATA
+                : PROJECTS_DATA.filter(p => p.status === currentProjectFilter);
+
+            grid.innerHTML = filtered.map(project => {
+                const content = project[currentLang];
+                const isOngoing = project.status === 'en-curso';
+                const statusLabel = isOngoing ? dict.projects.status_ongoing : dict.projects.status_published;
+                const badgeBg = isOngoing ? 'bg-pg-mint' : 'bg-pg-sage';
+
+                return `
+                <article class="bg-pg-paper editorial-border editorial-shadow editorial-card flex flex-col justify-between overflow-hidden">
+                    <div>
+                        <div class="relative h-48 editorial-border-b overflow-hidden bg-pg-clay">
+                            <img src="${project.image}" alt="${content.title}" onerror="this.src='https://placehold.co/800x500/E0934C/141414?text=DOSSIER'" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 ${badgeBg} editorial-border text-[11px] font-bold uppercase tracking-wider">
+                                ${statusLabel}
+                            </span>
+                            <span class="absolute bottom-3 right-3 px-2 py-0.5 bg-pg-paper editorial-border text-[11px] font-bold">
+                                ${project.year}
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-editorial text-xl font-bold leading-snug mb-3">${content.title}</h3>
+                            <p class="text-xs sm:text-sm text-pg-ink/85 leading-relaxed mb-4">${content.summary}</p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 py-4 bg-pg-sand editorial-border-t flex items-center justify-between text-xs">
+                        <span class="inline-flex items-center gap-1.5 font-bold text-pg-terracotta">
+                            <span class="w-2 h-2 bg-pg-sage editorial-border inline-block"></span>
+                            DOSSIER #0${project.id}
+                        </span>
+                        <button type="button" onclick="openProjectModal(${project.id})" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-pg-mint border border-pg-ink font-bold uppercase text-pg-ink hover:bg-pg-sage transition-colors cursor-pointer">
+                            <span>${dict.projects.open_dossier}</span>
+                            <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+            `}).join('');
+
+            refreshIcons();
+        }
+
+        function renderWorks() {
+            const grid = document.getElementById('works-grid');
+            if (!grid) return;
+
+            const dict = TRANSLATIONS[currentLang];
+            const filtered = currentWorkFilter === 'all'
+                ? WORKS_DATA
+                : WORKS_DATA.filter(w => w.category === currentWorkFilter);
+
+            grid.innerHTML = filtered.map(work => {
+                const content = work[currentLang];
+                return `
+                <article class="bg-pg-paper text-pg-ink editorial-border editorial-shadow editorial-card flex flex-col justify-between overflow-hidden">
+                    <div>
+                        <div class="relative h-44 editorial-border-b overflow-hidden bg-pg-clay">
+                            <img src="${work.image}" alt="${content.title}" onerror="this.src='https://placehold.co/800x500/B56A2B/FFFFFF?text=PAU+GARRIDO'" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 px-2.5 py-0.5 bg-pg-mint editorial-border text-[11px] font-bold uppercase">
+                                ${content.catLabel}
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between text-[11px] font-bold uppercase text-pg-terracotta mb-2">
+                                <span>${work.outlet}</span>
+                                <span>${work.date}</span>
+                            </div>
+                            <h3 class="font-editorial text-xl font-bold leading-snug mb-3">${content.title}</h3>
+                            <p class="text-xs sm:text-sm text-pg-ink/85 leading-relaxed">${content.excerpt}</p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 py-3.5 bg-pg-sand editorial-border-t flex items-center justify-between text-xs">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase text-pg-ink/75">
+                            <span class="w-2 h-2 bg-pg-mint editorial-border inline-block"></span>
+                            Pau Garrido
+                        </span>
+                        <button type="button" onclick="openArticleModal(${work.id})" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-pg-mint border border-pg-ink font-bold uppercase text-pg-ink hover:bg-pg-sage transition-colors cursor-pointer">
+                            <span>${dict.works.read_work}</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+            `}).join('');
+
+            refreshIcons();
+        }
+
+        function setupProjectFilters() {
+            const buttons = document.querySelectorAll('.proj-filter-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentProjectFilter = btn.getAttribute('data-project-filter');
+                    buttons.forEach(b => {
+                        const active = b === btn;
+                        b.classList.toggle('bg-pg-sage', active);
+                        b.classList.toggle('bg-pg-paper', !active);
+                    });
+                    renderProjects();
+                });
+            });
+        }
+
+        function setupWorkFilters() {
+            const buttons = document.querySelectorAll('.work-filter-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentWorkFilter = btn.getAttribute('data-work-filter');
+                    buttons.forEach(b => {
+                        const active = b === btn;
+                        b.classList.toggle('bg-pg-mint', active);
+                        b.classList.toggle('bg-pg-paper', !active);
+                    });
+                    renderWorks();
+                });
+            });
+        }
+
+        function openProjectModal(id) {
+            const project = PROJECTS_DATA.find(p => p.id === id);
+            if (!project) return;
+            const content = project[currentLang];
+            const dict = TRANSLATIONS[currentLang];
+
+            document.getElementById('modal-kicker').textContent = `DOSSIER #0${project.id} · ${project.year}`;
+            document.getElementById('modal-image').src = project.image;
+            document.getElementById('modal-image').alt = content.title;
+            document.getElementById('modal-meta').textContent = project.status === 'en-curso'
+                ? dict.projects.status_ongoing
+                : dict.projects.status_published;
+            document.getElementById('modal-title').textContent = content.title;
+            document.getElementById('modal-body').innerHTML = `
+                <p>${content.summary}</p>
+                <div class="p-4 bg-pg-sand editorial-border">
+                    <p class="font-bold text-xs uppercase mb-1 text-pg-terracotta">${dict.hero.how_kicker}</p>
+                    <p class="text-xs sm:text-sm">${content.methodology}</p>
+                </div>
+                <div class="p-4 bg-pg-mint/50 editorial-border">
+                    <p class="font-bold text-xs uppercase mb-1 text-pg-ink">${dict.hero.impact_kicker}</p>
+                    <p class="text-xs sm:text-sm">${content.impact}</p>
+                </div>
+            `;
+
+            const modal = document.getElementById('reader-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openArticleModal(id) {
+            const work = WORKS_DATA.find(w => w.id === id);
+            if (!work) return;
+            const content = work[currentLang];
+
+            document.getElementById('modal-kicker').textContent = content.catLabel;
+            document.getElementById('modal-image').src = work.image;
+            document.getElementById('modal-image').alt = content.title;
+            document.getElementById('modal-meta').textContent = `${work.outlet} · ${work.date}`;
+            document.getElementById('modal-title').textContent = content.title;
+            document.getElementById('modal-body').innerHTML = content.content
+                .map(p => `<p>${p}</p>`)
+                .join('');
+
+            const modal = document.getElementById('reader-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function setupModals() {
+            const modal = document.getElementById('reader-modal');
+            const closeBtn = document.getElementById('close-modal-btn');
+
+            const closeModal = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+
+            closeBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+            });
+        }
+
+        function setupMobileMenu() {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            if (!btn || !menu) return;
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => menu.classList.add('hidden'));
+            });
+        }
+
+        function setupContactForm() {
+            const form = document.getElementById('contact-form');
+            const feedback = document.getElementById('form-feedback');
+            if (!form || !feedback) return;
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const dict = TRANSLATIONS[currentLang].contact;
+
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                feedback.classList.remove('hidden', 'bg-pg-mint', 'bg-pg-clay');
+
+                if (!name || !email || !message) {
+                    feedback.textContent = dict.err_required;
+                    feedback.classList.add('bg-pg-clay');
+                    return;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    feedback.textContent = dict.err_email;
+                    feedback.classList.add('bg-pg-clay');
+                    return;
+                }
+
+                feedback.textContent = dict.success;
+                feedback.classList.add('bg-pg-mint');
+                form.reset();
+            });
+        }
+    </script>
+</body>
+</html>
